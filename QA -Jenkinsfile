@@ -52,7 +52,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                withCredentials([file(credentialsId: 'env-superadmin', variable: 'ENV_FILE')]) {
+                withCredentials([file(credentialsId: 'env-qa-superadmin', variable: 'ENV_FILE')]) {
                     sh 'touch .env && chmod 666 .env || true'
                     sh 'cp "$ENV_FILE" .env'
                     sh 'npm run build'
